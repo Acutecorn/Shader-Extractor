@@ -1,0 +1,37 @@
+name: Windows build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: ShaderExtractor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build
+        run: ./build.ps1
+      - name: Publish portable Windows x64
+        run: |
+          dotnet publish app -c Release -r win-x64 --self-contained true -o publish
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item targets.json, README.md publish/
+      - name: Smoke test
+        run: |
+          & ./publish/app.exe
+          if ($LASTEXITCODE -ne 2) { throw "Unexpected usage exit code: $LASTEXITCODE" }
+          $global:LASTEXITCODE = 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShaderExtractor-win-x64
+          path: ShaderExtractor/publish/
+          if-no-files-found: error
