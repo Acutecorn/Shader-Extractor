@@ -1,0 +1,52 @@
+[
+  {
+    "shader": 113011,
+    "group": 47375,
+    "chunk": "CB58C0C2F640E13123330B09",
+    "compressed": 366274,
+    "uncompressed": 732219,
+    "offset": 60036,
+    "length": 26428,
+    "hash": "A6754B2349272BF3B192A95252EA0AC34571C265"
+  },
+  {
+    "shader": 113070,
+    "group": 31944,
+    "chunk": "8137AE2C367D9295F64FC109",
+    "compressed": 364715,
+    "uncompressed": 747784,
+    "offset": 33128,
+    "length": 18686,
+    "hash": "5C31D4AA21E0CBF5C69F864EA59CCB8F1A62A238"
+  },
+  {
+    "shader": 113133,
+    "group": 47378,
+    "chunk": "0FAF6F33E44154D53DA91409",
+    "compressed": 412212,
+    "uncompressed": 822982,
+    "offset": 60564,
+    "length": 26632,
+    "hash": "BE6E615A384AF4E207978A784E57EF990121314E"
+  },
+  {
+    "shader": 113153,
+    "group": 47380,
+    "chunk": "C473028276BB91532D75A509",
+    "compressed": 359374,
+    "uncompressed": 666886,
+    "offset": 162046,
+    "length": 30485,
+    "hash": "1AEB8BE2EB53ADA6B9C68151CE481C0C384EC5BF"
+  },
+  {
+    "shader": 113231,
+    "group": 31947,
+    "chunk": "9CAAD318778561F9A11C0E09",
+    "compressed": 463695,
+    "uncompressed": 945360,
+    "offset": 59208,
+    "length": 21208,
+    "hash": "16B21BC3575C24FF8EB800E9B71E0B519402D870"
+  }
+]
