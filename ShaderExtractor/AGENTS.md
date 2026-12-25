@@ -3,3 +3,6 @@ Five target entries derived from supplied shader archive JSON. CUE4Parse upstrea
 
 ## Offline decoding
 User supplied all five extracted groups, confirming IoStore extraction. Run app.exe --decode output targets.json "C:\path\oo2core_9_win64.dll" [path-to-dxc.exe]. Uses local Oodle DLL, checks decompressed size and target bounds, validates DXBC chunk table and DXIL presence, saves raw entry, DXIL and JSON metadata under shaders. Optional DXC dumpbin produces text. Archive hash and entry SHA1 are reported separately, not assumed equivalent. Build and real group decompression still require verification. Do not commit game binaries or keys.
+
+## Bundled DXC
+Windows CI packages DXC v1.8.2505.1 and tests compilation and disassembly of a synthetic pixel shader. Run `app.exe --disassemble shaders` on existing DXIL files; no game or Oodle DLL needed. Outputs adjacent .txt and .stderr.txt files. Decode mode automatically uses bundled DXC when present. All five real M1 shader entries were previously extracted and structurally validated; actual DXC disassembly of these files remains to be tested. Never commit game shaders or keys to the public repository.
