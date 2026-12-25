@@ -30,6 +30,22 @@ jobs:
           & ./publish/app.exe
           if ($LASTEXITCODE -ne 2) { throw "Unexpected usage exit code: $LASTEXITCODE" }
           $global:LASTEXITCODE = 0
+      - name: Bundle DXC
+        run: |
+          Invoke-WebRequest 'https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.8.2505.1/dxc_2025_07_14.zip' -OutFile dxc.zip
+          Expand-Archive dxc.zip dxc-release -Force
+          New-Item -ItemType Directory -Force publish/dxc | Out-Null
+          Copy-Item dxc-release/bin/x64/* publish/dxc/
+          Get-ChildItem dxc-release -File | Where-Object { $_.Name -match 'license|notice' } | Copy-Item -Destination publish/dxc/
+      - name: Test shader disassembly
+        run: |
+          New-Item -ItemType Directory -Force fixture | Out-Null
+          'float4 main(float2 uv:TEXCOORD0):SV_Target { return float4(uv,0,1); }' | Set-Content fixture/test.hlsl
+          & ./publish/dxc/dxc.exe -T ps_6_0 -E main -Fo fixture/test.dxil fixture/test.hlsl
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./publish/app.exe --disassemble fixture
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path fixture/test.txt)) { throw "Disassembly missing" }
       - uses: actions/upload-artifact@v4
         with:
           name: ShaderExtractor-win-x64
